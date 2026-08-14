@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+.DS_Store?
+
+# Raw source material (too large for git — originals, not needed in repo)
+attachments/
+
+# Hero video (1.4GB — too large for GitHub, host separately)
+videos/

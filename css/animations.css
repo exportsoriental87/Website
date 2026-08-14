@@ -1,0 +1,121 @@
+/* ============================================================
+   ORIENTAL EXPORTS — animations.css
+   ============================================================ */
+
+/* ── Scroll-reveal base ─────────────────────────────────── */
+[data-animate] {
+  opacity: 0;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+[data-animate="fade-up"]   { transform: translateY(28px); }
+[data-animate="fade-in"]   { transform: translateY(0); }
+[data-animate="fade-left"] { transform: translateX(-28px); }
+[data-animate="fade-right"]{ transform: translateX(28px); }
+[data-animate="scale-in"]  { transform: scale(0.94); }
+
+[data-animate].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger delays for groups */
+[data-delay="100"] { transition-delay: 0.1s; }
+[data-delay="200"] { transition-delay: 0.2s; }
+[data-delay="300"] { transition-delay: 0.3s; }
+[data-delay="400"] { transition-delay: 0.4s; }
+[data-delay="500"] { transition-delay: 0.5s; }
+[data-delay="600"] { transition-delay: 0.6s; }
+
+/* ── Reduced motion override ────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-video { display: none; }
+  .hero-img-fallback { display: block !important; }
+}
+
+/* ── Hero entrance animation ────────────────────────────── */
+.hero-eyebrow,
+.hero h1,
+.hero-sub,
+.hero-actions {
+  animation: heroFadeUp 0.9s ease both;
+}
+.hero-eyebrow    { animation-delay: 0.2s; }
+.hero h1         { animation-delay: 0.4s; }
+.hero-sub        { animation-delay: 0.6s; }
+.hero-actions    { animation-delay: 0.8s; }
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Scroll-indicator pulse ─────────────────────────────── */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(7px); }
+}
+
+/* ── Machine card hover glow ────────────────────────────── */
+.machine-card:hover .machine-card-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(201, 168, 76, 0.15) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* ── Gold underline animation ───────────────────────────── */
+.animated-underline {
+  position: relative;
+  display: inline-block;
+}
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.animated-underline.is-visible::after {
+  transform: scaleX(1);
+}
+
+/* ── Number counter style ───────────────────────────────── */
+.process-step-num {
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.process-step.is-visible .process-step-num {
+  background: var(--gold);
+  color: var(--dark);
+  transform: scale(1.05);
+}
+
+/* ── Gallery fade-in ────────────────────────────────────── */
+.gallery-item {
+  animation: none;
+  opacity: 1;
+}
+.gallery-item.hidden { display: none; }
+
+/* ── Filter transition ──────────────────────────────────── */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+.product-card.hidden {
+  display: none;
+}
